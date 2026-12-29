@@ -1,0 +1,2 @@
+37d992dc61b4a08b3f58ab225a4a7937a3e2cabe1bce7b6d0fa36038e6a61788  NextClass-v3.1.0.apk
+90b4ce45beff976c8a6a558ebde091dee7b1af756462c6d2818833a275a92a6e  NextClass-v3.1.0-source.zip
