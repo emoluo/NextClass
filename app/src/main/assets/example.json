@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "semester": {
+    "startDate": "2026-09-07",
+    "totalWeeks": 19
+  },
+  "courses": [
+    {
+      "id": "sky-1",
+      "name": "星图绘制",
+      "room": "星河馆",
+      "dayOfWeek": 2,
+      "startTime": "09:45",
+      "endTime": "11:15",
+      "startWeek": 1,
+      "endWeek": 19,
+      "weekPattern": "ALL"
+    },
+    {
+      "id": "sky-9",
+      "name": "光学工坊",
+      "room": "星河馆",
+      "dayOfWeek": 2,
+      "startTime": "15:00",
+      "endTime": "16:00",
+      "startWeek": 1,
+      "endWeek": 19,
+      "weekPattern": "ALL"
+    },
+    {
+      "id": "sky-12",
+      "name": "模型搭建",
+      "room": "星河馆",
+      "dayOfWeek": 4,
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "startWeek": 1,
+      "endWeek": 19,
+      "weekPattern": "EVEN"
+    },
+    {
+      "id": "sky-15",
+      "name": "影像设计",
+      "room": "星河馆",
+      "dayOfWeek": 2,
+      "startTime": "19:10",
+      "endTime": "20:00",
+      "startWeek": 1,
+      "endWeek": 19,
+      "weekPattern": "ALL"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "type": "events",
+  "events": [
+    {
+      "id": "fair-0",
+      "date": "2026-12-29",
+      "title": "布置展厅",
+      "start": "08:30",
+      "end": "09:45",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-1",
+      "date": "2026-12-29",
+      "title": "星图绘制",
+      "start": "09:45",
+      "end": "11:15",
+      "category": "课程",
+      "course": true
+    },
+    {
+      "id": "fair-2",
+      "date": "2026-12-29",
+      "title": "收集样本",
+      "start": "11:15",
+      "end": "11:35",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-3",
+      "date": "2026-12-29",
+      "title": "速写",
+      "start": "11:35",
+      "end": "12:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-4",
+      "date": "2026-12-29",
+      "title": "午间放映",
+      "start": "12:00",
+      "end": "12:45",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-5",
+      "date": "2026-12-29",
+      "title": "签到",
+      "start": "12:45",
+      "end": "13:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-6",
+      "date": "2026-12-29",
+      "title": "午睡",
+      "start": "13:00",
+      "end": "13:45",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-7",
+      "date": "2026-12-29",
+      "title": "自学",
+      "start": "13:45",
+      "end": "14:30",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-8",
+      "date": "2026-12-29",
+      "title": "装订",
+      "start": "14:30",
+      "end": "15:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-9",
+      "date": "2026-12-29",
+      "title": "光学工坊",
+      "start": "15:00",
+      "end": "16:00",
+      "category": "课程",
+      "course": true
+    },
+    {
+      "id": "fair-10",
+      "date": "2026-12-29",
+      "title": "整理镜头",
+      "start": "16:00",
+      "end": "16:20",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-11",
+      "date": "2026-12-29",
+      "title": "星云观察",
+      "start": "16:20",
+      "end": "17:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-12",
+      "date": "2026-12-29",
+      "title": "模型搭建",
+      "start": "17:00",
+      "end": "18:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-13",
+      "date": "2026-12-29",
+      "title": "海报印刷",
+      "start": "18:00",
+      "end": "18:30",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-14",
+      "date": "2026-12-29",
+      "title": "展览导览",
+      "start": "18:30",
+      "end": "19:10",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-15",
+      "date": "2026-12-29",
+      "title": "影像设计",
+      "start": "19:10",
+      "end": "20:00",
+      "category": "课程",
+      "course": true
+    },
+    {
+      "id": "fair-16",
+      "date": "2026-12-29",
+      "title": "天文摄影",
+      "start": "20:00",
+      "end": "21:00",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-17",
+      "date": "2026-12-29",
+      "title": "归还器材",
+      "start": "21:00",
+      "end": "21:35",
+      "category": "生活",
+      "course": false
+    },
+    {
+      "id": "fair-18",
+      "date": "2026-12-29",
+      "title": "闭馆检查",
+      "start": "21:35",
+      "end": "22:00",
+      "category": "生活",
+      "course": false
+    }
+  ]
+}

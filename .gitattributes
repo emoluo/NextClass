@@ -1,0 +1,5 @@
+*.ics -text
+*.bat -text
+gradlew text eol=lf
+*.jar binary
+*.png binary
