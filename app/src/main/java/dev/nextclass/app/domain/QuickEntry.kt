@@ -7,8 +7,8 @@ data class QuickEntryResult(val title: String, val date: LocalDate, val start: L
 
 /** Parses common Chinese quick-entry phrases without requiring the AI service. */
 object QuickEntryParser {
-    private val time = Regex("(\\d{1,2}):(\\d{2})")
-    private val duration = Regex("(\\d+)\\s*(小时|分钟)")
+    private val time = Regex("(\\d{1,2})(?::(\\d{2})|点(半|\\d{1,2})?)")
+    private val duration = Regex("(半|\\d+)\\s*(小时|分钟)")
 
     fun parse(text: String, today: LocalDate = LocalDate.now()): QuickEntryResult? {
         val input = text.trim()
@@ -21,10 +21,23 @@ object QuickEntryParser {
                 LocalDate.of(it.groupValues[1].toInt(), it.groupValues[2].toInt(), it.groupValues[3].toInt())
             } ?: today
         }
-        val times = time.findAll(input).map { LocalTime.of(it.groupValues[1].toInt(), it.groupValues[2].toInt()) }.toList()
+        val times = time.findAll(input).map {
+            val minute = when {
+                it.groupValues[2].isNotEmpty() -> it.groupValues[2].toInt()
+                it.groupValues[3] == "半" -> 30
+                it.groupValues[3].isNotEmpty() -> it.groupValues[3].toInt()
+                else -> 0
+            }
+            val rawHour = it.groupValues[1].toInt()
+            val hour = if ((input.contains("晚上") || input.contains("今晚")) && rawHour < 12) rawHour + 12 else rawHour
+            LocalTime.of(hour, minute)
+        }.toList()
         val start = times.firstOrNull()
-        val end = times.getOrNull(1) ?: start?.let { duration.find(input)?.let { d -> if (d.groupValues[2] == "小时") it.plusHours(d.groupValues[1].toLong()) else it.plusMinutes(d.groupValues[1].toLong()) } }
-        val cleaned = input.replace(Regex("今天|明天|后天|\\d{4}[-年]\\d{1,2}[-月]\\d{1,2}日?|\\d{1,2}:\\d{2}|\\d+\\s*(小时|分钟)"), " ")
+        val end = times.getOrNull(1) ?: start?.let { duration.find(input)?.let { d ->
+            val amount = if (d.groupValues[1] == "半") 30L else d.groupValues[1].toLong() * if (d.groupValues[2] == "小时") 60L else 1L
+            it.plusMinutes(amount)
+        } }
+        val cleaned = input.replace(Regex("今天|明天|后天|\\d{4}[-年]\\d{1,2}[-月]\\d{1,2}日?|\\d{1,2}(?::\\d{2}|点(?:半|\\d{1,2})?)|(?:半|\\d+)\\s*(小时|分钟)"), " ")
             .replace(Regex("安排|计划|提醒我|帮我|在|从|到"), " ").trim().replace(Regex("\\s+"), " ")
         val task = input.contains("待办") || input.contains("完成") || input.contains("截止")
         val category = when { input.contains("复习") || input.contains("学习") -> "学习"; input.contains("运动") -> "运动"; else -> "生活" }

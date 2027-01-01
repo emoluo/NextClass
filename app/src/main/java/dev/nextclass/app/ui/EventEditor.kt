@@ -51,6 +51,7 @@ data class Editing(val value:Event,val old:Slot?=null,val span:Span=Span.ONE)
  var end by rememberSaveable{mutableStateOf(if(v.allDay)"10:00" else v.end.toString())}
  var actual by remember{mutableStateOf(v.actual?.toString().orEmpty())}
  var quickEntry by rememberSaveable{mutableStateOf("")}
+ var quickError by remember{mutableStateOf<String?>(null)}
  var step by rememberSaveable{mutableStateOf(v.rule.interval.toString())}
  var error by remember{mutableStateOf<String?>(null)}
  var del by remember{mutableStateOf(false)}
@@ -101,7 +102,7 @@ data class Editing(val value:Event,val old:Slot?=null,val span:Span=Span.ONE)
              if (edit.old == null && !v.course) {
                 OutlinedTextField(
                     quickEntry,
-                    { quickEntry = it.take(240) },
+                    { quickEntry = it.take(240); quickError = null },
                     Modifier.fillMaxWidth(),
                     label = { Text("中文快速输入") },
                     placeholder = { Text("例如：明天 20:00 复习高数 2小时") },
@@ -114,11 +115,13 @@ data class Editing(val value:Event,val old:Slot?=null,val span:Span=Span.ONE)
                                 parsed.start?.let { start = it.toString() }
                                 parsed.end?.let { end = it.toString() }
                                 quickEntry = ""
-                            }
+                                quickError = null
+                            } else quickError = "没有识别出可用的日程，请写明标题和时间。"
                         }, enabled = quickEntry.isNotBlank()) { Text("套用") }
                     },
                     shape = RoundedCornerShape(10.dp),
                 )
+                quickError?.let { Text(it, color = cs.error, fontSize = 12.sp) }
              }
              Row(verticalAlignment=Alignment.CenterVertically){
                OutlinedButton({choose(ctx,v.date){v=v.copy(date=it)}},shape=RoundedCornerShape(10.dp),contentPadding=PaddingValues(12.dp,7.dp)){
